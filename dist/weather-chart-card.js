@@ -1072,6 +1072,7 @@ const FORECAST_FIELDS = [
   bool('disable_animation', 'Disable chart animation', false),
   number('number_of_forecasts', 'Forecast points (0 = automatic)', 0, 0),
   number('hours_per_point', 'Hours per forecast point (hourly only; 2 = two-hour steps)', 1, 1, 6),
+  bool('show_date_marker', 'Show date marker at midnight on hourly ticks', true),
   number('chart_height', 'Chart height (px)', 180),
   number('labels_font_size', 'Temperature/precipitation label baseline (px)', 11),
   number('precip_bar_size', 'Precipitation bar width (%)', 100, 0, 100),
@@ -18347,8 +18348,11 @@ drawChart({ config, language, weather, forecastItems } = this) {
                   const periodChanged = !previous || isPM !== (previous.getHours() >= 12) || dateObj.toDateString() !== previous.toDateString();
                   const showDate = (dateObj.getHours() === 0 && dateObj.getMinutes() === 0) ||
                       (previous && dateObj.toDateString() !== previous.toDateString());
-                  const date = showDate ? dateObj.toLocaleDateString(language, { day: 'numeric', month: 'short' }) : '';
+                  const showDateMarker = config.forecast.show_date_marker !== false;
+                  const date = showDate && showDateMarker ? dateObj.toLocaleDateString(language, { day: 'numeric', month: 'short' }) : '';
                   const period = use12Hour && periodChanged ? (isPM ? 'PM' : 'AM') : '';
+                  // With the date marker off and no AM/PM row, drop the empty upper row too.
+                  if (!showDateMarker && !use12Hour) return hour;
                   // Always reserve the same two rows. Share the upper row instead
                   // of repeating minutes or AM/PM on every hourly tick.
                   return [[date, period].filter(Boolean).join(' · '), hour];

@@ -728,8 +728,11 @@ drawChart({ config, language, weather, forecastItems } = this) {
                   const periodChanged = !previous || isPM !== (previous.getHours() >= 12) || dateObj.toDateString() !== previous.toDateString();
                   const showDate = (dateObj.getHours() === 0 && dateObj.getMinutes() === 0) ||
                       (previous && dateObj.toDateString() !== previous.toDateString());
-                  const date = showDate ? dateObj.toLocaleDateString(language, { day: 'numeric', month: 'short' }) : '';
+                  const showDateMarker = config.forecast.show_date_marker !== false;
+                  const date = showDate && showDateMarker ? dateObj.toLocaleDateString(language, { day: 'numeric', month: 'short' }) : '';
                   const period = use12Hour && periodChanged ? (isPM ? 'PM' : 'AM') : '';
+                  // With the date marker off and no AM/PM row, drop the empty upper row too.
+                  if (!showDateMarker && !use12Hour) return hour;
                   // Always reserve the same two rows. Share the upper row instead
                   // of repeating minutes or AM/PM on every hourly tick.
                   return [[date, period].filter(Boolean).join(' · '), hour];

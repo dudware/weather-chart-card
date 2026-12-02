@@ -505,6 +505,13 @@ cancelAutoscroll() {
 }
 
 drawChart({ config, language, weather, forecastItems } = this) {
+  if (config.show_forecast === false) {
+    if (this.forecastChart) {
+      this.forecastChart.destroy();
+      this.forecastChart = null;
+    }
+    return;
+  }
   if (!this.forecasts || !this.forecasts.length) {
     return [];
   }
@@ -1187,11 +1194,13 @@ updateChart({ forecasts, forecastChart } = this) {
         <div class="card">
           ${this.renderMain()}
           ${this.attributesInHeader ? '' : this.renderAttributes()}
-          <div class="chart-container">
-            <canvas id="forecastChart"></canvas>
-          </div>
-          ${this.renderForecastConditionIcons()}
-          ${this.renderWind()}
+          ${config.show_forecast === false ? '' : html`
+            <div class="chart-container">
+              <canvas id="forecastChart"></canvas>
+            </div>
+            ${this.renderForecastConditionIcons()}
+            ${this.renderWind()}
+          `}
           ${this.renderLastUpdated()}
         </div>
       </ha-card>

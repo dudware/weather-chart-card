@@ -1033,6 +1033,7 @@ const MAIN_FIELDS = [
   bool('show_temperature', 'Show temperature', true),
   bool('show_current_condition', 'Show condition text', true),
   bool('show_attributes', 'Show weather attributes', true),
+  bool('show_forecast', 'Show forecast chart, icons and wind row', true),
   select('attributes_position', 'Attributes position', [{ value: 'row', label: 'Separate row' }, { value: 'center', label: 'Header — centre' }, { value: 'left', label: 'Header — left' }], 'row'),
   bool('show_humidity', 'Show humidity', true),
   bool('show_pressure', 'Show pressure', true),
@@ -18123,6 +18124,13 @@ cancelAutoscroll() {
 }
 
 drawChart({ config, language, weather, forecastItems } = this) {
+  if (config.show_forecast === false) {
+    if (this.forecastChart) {
+      this.forecastChart.destroy();
+      this.forecastChart = null;
+    }
+    return;
+  }
   if (!this.forecasts || !this.forecasts.length) {
     return [];
   }
@@ -18805,11 +18813,13 @@ updateChart({ forecasts, forecastChart } = this) {
         <div class="card">
           ${this.renderMain()}
           ${this.attributesInHeader ? '' : this.renderAttributes()}
-          <div class="chart-container">
-            <canvas id="forecastChart"></canvas>
-          </div>
-          ${this.renderForecastConditionIcons()}
-          ${this.renderWind()}
+          ${config.show_forecast === false ? '' : x`
+            <div class="chart-container">
+              <canvas id="forecastChart"></canvas>
+            </div>
+            ${this.renderForecastConditionIcons()}
+            ${this.renderWind()}
+          `}
           ${this.renderLastUpdated()}
         </div>
       </ha-card>

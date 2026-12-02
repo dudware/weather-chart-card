@@ -130,6 +130,7 @@ The card requires top-level `type: custom:weather-chart-card`. The remaining Mai
 | `show_temperature` | boolean | `true` | Show the current temperature and its unit inside the header. |
 | `show_current_condition` | boolean | `true` | Show the translated condition text, independently of the temperature. |
 | `show_attributes` | boolean | `true` | Master switch for humidity, pressure, wind, solar and other current attributes. |
+| `show_forecast` | boolean | `true` | False hides the forecast chart, condition icons and wind row, leaving only the current-conditions header/attributes. Use it to split current weather and forecasts into separate cards. |
 | `attributes_position` | string | `row` | `row`: separate row; `center`: between current weather and clock; `left`: left-aligned beside weather. If `show_main: false`, attributes fall back to their separate row. |
 | `show_humidity` | boolean | `true` | Show humidity when supplied, as a percentage. |
 | `show_pressure` | boolean | `true` | Show pressure when supplied, converted to `units.pressure`. |

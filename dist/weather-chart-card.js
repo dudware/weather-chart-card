@@ -18723,14 +18723,27 @@ updateChart({ forecasts, forecastChart } = this) {
           align-items: center;
         }
         .wind-values--below {
-          flex-direction: column;
+          display: contents;
         }
         .wind-detail--below {
-          align-items: flex-start;
+          display: grid;
+          grid-template-columns: auto auto;
+          justify-content: center;
+          align-items: center;
+          column-gap: ${this.space(4)}px;
         }
-        .wind-values--below .wind-speed,
-        .wind-values--below .wind-unit {
+        .wind-detail--below ha-icon,
+        .wind-detail--below .wind-icon {
           margin: 0;
+        }
+        .wind-values--below .wind-speed {
+          margin: 0;
+        }
+        .wind-values--below .wind-unit {
+          grid-column: 1 / -1;
+          justify-self: center;
+          margin: 0;
+          line-height: 1.1;
         }
         .wind-detail ha-icon {
           --mdc-icon-size: ${this.size('forecast_wind_icon', 15)}px;
